@@ -77,8 +77,7 @@ Para evitar etiquetas repetidas entre compañeros, usa siempre el prefijo de tu 
 - Ecuaciones: `\label{eq:ej1_a_T03}`
 
 ### Atajos matemáticos disponibles
-Usa `\R` ($\mathbb{R}$), `\SO` ($\mathrm{SO}$), `\SE` ($\mathrm{SE}$), `\Rot` ($\operatorname{Rot}$), `\Trans` ($\operatorname{Trans}$) y `\atantwo` ($\operatorname{atan2}$).
-
+Usa `\R` ($\mathbb{R}$), `\SO` ($\mathrm{SO}$), `\SE` ($\mathrm{SE}$), `\Rot` ($\mathrm{Rot}$), `\Trans` ($\mathrm{Trans}$) y `\atantwo` ($\mathrm{atan2}$).
 ---
 
 ## 3. Guía rápida de Git y GitHub
@@ -93,7 +92,7 @@ Usa `\R` ($\mathbb{R}$), `\SO` ($\mathrm{SO}$), `\SE` ($\mathrm{SE}$), `\Rot` ($
 **1. Clonar el repositorio (solo la primera vez):**
 ```bash
 git clone https://github.com/AleReyes2107/Automatas-Lista2.git
-cd autlista2
+cd Automatas-Lista2
 ```
 
 **2. Actualizar `main` y crear tu propia rama antes de editar:**
