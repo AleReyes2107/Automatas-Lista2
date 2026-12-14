@@ -1,5 +1,5 @@
 <!-- =================================================================
-  README.md — Guía de colaboración LaTeX + GitHub
+  README.md — Guía de colaboración LaTeX + GitHub (Windows / Linux)
   Autómatas Industriales (3MV9) | Lista 2: Cinemática Directa
 ================================================================== -->
 
@@ -14,7 +14,7 @@ Repositorio colaborativo en **LaTeX** para el reporte de la Lista 2 (metodologí
 Cada problema e inciso está separado en su propio archivo `.tex` para evitar conflictos al mezclar cambios en GitHub.
 
 ```text
-autlista2/
+Automatas-Lista2/
 ├── main.tex                       # Documento principal (NO MODIFICAR)
 ├── .gitignore                     # Ignora temporales de LaTeX y main.pdf
 ├── config/
@@ -25,11 +25,11 @@ autlista2/
 │   ├── ej1/                       # Problema 1: Cinemática directa DH
 │   │   ├── ej1_index.tex          # Índice del Problema 1 (NO MODIFICAR)
 │   │   ├── 00_fundamentos_dh.tex
-│   │   ├── a_rrr.tex              # ... hasta i_gmf_s400.tex
+│   │   └── a_rrr.tex              # ... hasta i_gmf_s400.tex
 │   ├── ej2/                       # Problema 2: Interpolación y simulación
 │   │   ├── ej2_index.tex          # Índice del Problema 2 (NO MODIFICAR)
 │   │   ├── 00_metodologia_sim.tex
-│   │   ├── a_rrr.tex              # ... hasta i_gmf_s400.tex
+│   │   └── a_rrr.tex              # ... hasta i_gmf_s400.tex
 │   ├── ej3/ej3_yaskawa_ar1440.tex # Problema 3: Yaskawa AR1440
 │   ├── ej4/ej4_fanuc_r2000ib.tex  # Problema 4: FANUC R-2000iB 210F
 │   ├── ej5/ej5_propuesta_proyecto.tex
@@ -48,7 +48,37 @@ autlista2/
 
 ---
 
-## 2. Macros y formato en LaTeX
+## 2. Programas necesarios (solo la primera vez)
+
+### En Windows
+1. **Git for Windows:** <https://git-scm.com/download/win> (deja las opciones predeterminadas).
+2. **Visual Studio Code:** <https://code.visualstudio.com/>.
+3. **MiKTeX:** <https://miktex.org/download>. Durante la instalación, elige **"Install missing packages on-the-fly: Yes"** para que descargue los paquetes faltantes automáticamente.
+4. **Strawberry Perl:** <https://strawberryperl.com/> (requerido en Windows para que `latexmk` funcione dentro de LaTeX Workshop).
+
+> Después de instalar Git, MiKTeX y Perl, **cierra y vuelve a abrir VS Code** para que reconozca los programas.
+
+### En Linux / WSL (Ubuntu/Debian)
+```bash
+sudo apt update && sudo apt install -y git texlive-full
+```
+
+### Extensiones recomendadas en VS Code (Windows y Linux)
+Abre **Extensiones** (`Ctrl+Shift+X`) e instala:
+- **LaTeX Workshop** (`James-Yu.latex-workshop`): compila el proyecto y muestra el PDF al guardar.
+- **Spanish - Code Spell Checker** (`streetsidesoftware.code-spell-checker-spanish`): corrector ortográfico opcional.
+
+### Configurar tu nombre y correo en Git (una sola vez)
+En VS Code abre **Terminal -> Nuevo terminal** (PowerShell en Windows o Bash en Linux/WSL) y ejecuta:
+
+```bash
+git config --global user.name "Tu Nombre"
+git config --global user.email "tu-correo@ejemplo.com"
+```
+
+---
+
+## 3. Macros y formato en LaTeX
 
 El archivo `config/preambulo.tex` ya incluye comandos listos para mantener el mismo diseño en todo el reporte y evitar errores si falta algún archivo.
 
@@ -78,72 +108,113 @@ Para evitar etiquetas repetidas entre compañeros, usa siempre el prefijo de tu 
 
 ### Atajos matemáticos disponibles
 Usa `\R` ($\mathbb{R}$), `\SO` ($\mathrm{SO}$), `\SE` ($\mathrm{SE}$), `\Rot` ($\mathrm{Rot}$), `\Trans` ($\mathrm{Trans}$) y `\atantwo` ($\mathrm{atan2}$).
+
 ---
 
-## 3. Guía rápida de Git y GitHub
+## 4. Guía rápida de Git y GitHub
 
-### ¿Qué significa cada operación?
-- **`pull` (bajar):** Trae a tu computadora los cambios más recientes que el equipo ya integró en GitHub. **Haz siempre un `pull` antes de empezar a editar.**
-- **`push` (subir):** Envía tus cambios guardados (*commits*) desde tu computadora hacia tu rama en GitHub.
-- **`merge` (fusionar):** Une los cambios de tu rama dentro de la rama principal `main`. Lo haremos mediante un **Pull Request (PR)** en GitHub para verificar que no existan conflictos.
+### Conceptos básicos: `pull`, `push` y `merge`
+- **`git pull` (bajar y actualizar):** Descarga los cambios más recientes que el equipo integró en GitHub y los combina con tu copia local. **Haz siempre un `pull` de `main` antes de crear tu rama.**
+- **`git push` (subir):** Envía tus commits guardados desde tu computadora hacia tu rama en GitHub.
+- **`git merge` (fusionar):** Une el historial de una rama dentro de otra. Para integrar cambios a `main`, lo haremos mediante un **Pull Request (PR)** en GitHub para revisar que no haya conflictos.
 
-### Flujo de trabajo paso a paso
+### Paso 0: Clonar el repositorio (solo la primera vez)
+> No descargues el proyecto como ZIP si vas a colaborar con Git, ya que un ZIP pierde la conexión con GitHub.
 
-**1. Clonar el repositorio (solo la primera vez):**
+- **Desde VS Code:** Presiona `Ctrl+Shift+P` -> escribe **Git: Clone** -> pega `https://github.com/AleReyes2107/Automatas-Lista2.git` -> elige una carpeta -> haz clic en **Abrir**. (Si pide iniciar sesión en GitHub, autoriza VS Code en el navegador).
+- **Desde terminal (PowerShell / Bash):**
+  ```bash
+  git clone [https://github.com/AleReyes2107/Automatas-Lista2.git](https://github.com/AleReyes2107/Automatas-Lista2.git)
+  cd Automatas-Lista2
+  ```
+
+---
+
+### Flujo de trabajo: Opción A (desde la interfaz de VS Code — sin comandos)
+
+1. **Actualizar `main` y crear tu rama:**
+   - Haz clic en el nombre de la rama en la esquina inferior izquierda de VS Code y selecciona `main`.
+   - Abre el icono de **Control de código fuente** (barra lateral izquierda), pulsa `...` -> **Pull**.
+   - Vuelve a hacer clic en `main` (esquina inferior izquierda) -> **Create new branch...** y escribe un nombre descriptivo (ejemplo: `feat/ej1-a-rrr`).
+2. **Editar, guardar commit y subir:**
+   - Edita **solo tu archivo** (ejemplo: `desarrollo/ej1/a_rrr.tex`), agrega tus imágenes en `imagenes/ejX/` y compila para verificar.
+   - En **Control de código fuente**, pulsa **`+`** junto a tus archivos modificados para prepararlos.
+   - Escribe un mensaje breve (ejemplo: `feat(ej1): agrega tabla DH del robot RRR`) y pulsa **Commit**.
+   - Pulsa **Publish Branch** (la primera vez) o **Sync Changes / Push** para subir tu rama a GitHub.
+3. **Abrir Pull Request:** Entra al repositorio en GitHub, pulsa **"Compare & pull request"** (verificando que el destino sea `main`), créalo y avisa al equipo para hacer **Merge**.
+
+---
+
+### Flujo de trabajo: Opción B (desde terminal: PowerShell, Git Bash o WSL)
+
+**1. Actualizar `main` y crear tu rama:**
 ```bash
-git clone https://github.com/AleReyes2107/Automatas-Lista2.git
-cd Automatas-Lista2
-```
-
-**2. Actualizar `main` y crear tu propia rama antes de editar:**
-```bash
-git checkout main
+git switch main
 git pull origin main
-git checkout -b feat/ej1-a-rrr
+git switch -c feat/ej1-a-rrr
 ```
-*(Usa un nombre descriptivo para tu rama, por ejemplo `feat/ej2-d-rpr` o `feat/ej3-yaskawa`.)*
 
-**3. Editar tu inciso, guardar cambios y subir tu rama:**
+**2. Agregar solo tus archivos, hacer commit y subir tu rama:**
 ```bash
-# Ver qué archivos modificaste
 git status
-
-# Agregar únicamente tus archivos (tu .tex, tus imágenes y tus códigos)
 git add desarrollo/ej1/a_rrr.tex imagenes/ej1/ codigos/ej1/
-
-# Crear el commit con un mensaje claro
 git commit -m "feat(ej1): agrega tabla DH y matrices del robot RRR"
-
-# Subir tu rama a GitHub
 git push -u origin feat/ej1-a-rrr
 ```
+*(Si después haces más cambios en esa misma rama, repite `git add`, `git commit` y sube solo con `git push`).*
 
-**4. Hacer el `merge` en GitHub (Pull Request):**
-1. Entra al repositorio en GitHub; aparecerá un botón verde **"Compare & pull request"**.
-2. Verifica que la base sea `main` y que solo aparezcan tus archivos modificados.
-3. Crea el Pull Request y avisa al equipo para aprobar y hacer **Merge pull request**.
-
----
-
-## 4. Compilación local
-
-En VS Code (con la extensión **LaTeX Workshop**) o desde la terminal (WSL/Linux/macOS con TeX Live):
-
+**3. Actualizar tu rama si `main` avanzó mientras trabajabas:**
 ```bash
-latexmk -pdf main.tex
+git switch main
+git pull origin main
+git switch feat/ej1-a-rrr
+git merge main
+git push
 ```
 
-> **Nota:** `main.pdf` y los archivos temporales (`.aux`, `.log`, `.toc`, etc.) están en `.gitignore` a propósito para evitar conflictos binarios; no los subas al repositorio.
+**4. Integrar en GitHub:** Crea el **Pull Request** desde tu rama hacia `main` y solicita revisión.
 
 ---
 
-## 5. ¿Qué hacer si trabajas en Overleaf?
+### ¿Te equivocaste o apareció un conflicto?
 
-Si prefieres redactar y ver el PDF en Overleaf sin instalar LaTeX en tu computadora, sigue estos pasos:
+- **Rompiste tu archivo y aún NO haces commit:** En VS Code pulsa el icono de flecha curva (**Descartar cambios**) sobre el archivo, o en terminal ejecuta:
+  ```bash
+  git restore desarrollo/ej1/a_rrr.tex
+  ```
+- **Ya hiciste commit (y push) de un error:** Consulta el código corto del commit con `git log --oneline` y deshazlo de forma segura con:
+  ```bash
+  git revert <codigo_del_commit>
+  git push
+  ```
+- **Conflicto de merge:** Si por error dos personas editaron la misma línea, VS Code mostrará marcadores (`<<<<<<<`, `=======`, `>>>>>>>`) con los botones *Accept Current / Incoming / Both Changes*. Elige el contenido correcto, guarda, verifica que compile y haz `git add`, `git commit` y `git push`.
 
-### Redactar en Overleaf y subir solo tus archivos a GitHub
-1. Descarga el proyecto base desde GitHub (**Code -> Download ZIP**) y súbelo a un proyecto en Overleaf para tener las macros y estilos listos.
+---
+
+## 5. Compilar el documento (Windows y Linux)
+
+> **Importante:** Aunque estés editando un subarchivo (como `desarrollo/ej1/a_rrr.tex`), **el documento principal que se compila siempre es `main.tex`**.
+
+- **Desde VS Code (LaTeX Workshop):**
+  1. Abre `main.tex` (o guarda tu subarchivo y ejecuta el comando).
+  2. Presiona `Ctrl+Shift+P` -> **LaTeX Workshop: Build LaTeX project** (o usa el icono verde de ▶ en la barra de LaTeX).
+  3. Para ver el resultado: `Ctrl+Shift+P` -> **LaTeX Workshop: View LaTeX PDF**.
+  *(La primera vez en Windows con MiKTeX puede tardar 1–2 minutos mientras descarga paquetes automáticamente).*
+- **Desde terminal:**
+  ```bash
+  latexmk -pdf main.tex
+  ```
+
+> **Nota:** `main.pdf` y los temporales (`.aux`, `.log`, `.toc`, etc.) están en `.gitignore` para evitar conflictos binarios; no los subas al repositorio.
+
+---
+
+## 6. ¿Prefieres trabajar en Overleaf?
+
+Si no quieres instalar LaTeX en tu computadora, puedes redactar en Overleaf siguiendo estos pasos:
+
+1. Descarga el proyecto base desde GitHub (**Code -> Download ZIP**) y súbelo a un proyecto nuevo en Overleaf para tener las macros y estilos listos.
 2. Edita **únicamente** tu archivo `.tex` (ejemplo: `desarrollo/ej1/a_rrr.tex`) y prueba ahí tus imágenes.
-3. Cuando termines, **no subas todo el ZIP de regreso a GitHub**. Solo descarga tu `.tex` modificado y tus imágenes/scripts nuevos:
-   - Si usas Git local: reemplaza esos archivos en tu carpeta local (en tu rama) y haz `add`, `commit` y `push`.
-   - Si no usas Git local: entra a GitHub, crea una rama nueva desde `main`, abre tu archivo `.tex` con el ícono de lápiz para pegar tu contenido, sube tus imágenes en `imagenes/ejX/` con **Add file -> Upload files** y abre un **Pull Request**.
+3. Cuando termines, **no subas todo el ZIP de regreso a GitHub**. Descarga solo tu `.tex` modificado y tus imágenes/scripts nuevos:
+   - **Con Git local:** Reemplaza esos archivos en tu carpeta clonada (dentro de tu rama) y haz `commit` + `push`.
+   - **Sin Git local (directo en la web de GitHub):** Crea una rama nueva desde `main`, abre tu `.tex` con el ícono de lápiz para pegar tu contenido, sube tus imágenes en `imagenes/ejX/` con **Add file -> Upload files** y abre un **Pull Request**.
