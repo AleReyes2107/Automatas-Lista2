@@ -1,0 +1,67 @@
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north west, xshift=2cm, yshift=-1cm] at (current page.north west)
+        {%
+            \IfFileExists{imagenes/portada/logo_ipn.png}
+            {\includegraphics[width=2.5cm]{imagenes/portada/logo_ipn.png}}
+            {\fbox{\parbox[c][1.4cm][c]{1.8cm}{\centering\scriptsize logo_ipn}}}%
+        };
+
+        \node[anchor=north east, xshift=-2cm, yshift=-1cm] at (current page.north east)
+        {%
+            \IfFileExists{imagenes/portada/logo_upiita.png}
+            {\includegraphics[width=2.5cm]{imagenes/portada/logo_upiita.png}}
+            {\fbox{\parbox[c][1.4cm][c]{1.8cm}{\centering\scriptsize logo_upiita}}}%
+        };
+    \end{tikzpicture}
+
+    \vspace{1cm}
+    {\color{color_ipn}\bfseries\fontsize{14pt}{17pt}\selectfont
+        INSTITUTO POLITÉCNICO NACIONAL\par}
+
+    \vspace{0.2cm}
+    {\large\textbf{Unidad Profesional Interdisciplinaria en Ingeniería y Tecnologías Avanzadas}}
+
+    \vspace{1.2cm}
+    \textcolor{color_ipn}{\rule{\textwidth}{1.5pt}}\\[0.4cm]
+    {\huge\bfseries\textcolor{color_ipn}{Lista 2: Cinemática Directa}\par}
+    \vspace{0.2cm}
+    {\large\textit{Metodología de Denavit-Hartenberg, Simulación en Robotics Toolbox y Manipuladores Industriales}\par}
+    \textcolor{color_ipn}{\rule{\textwidth}{1.5pt}}
+
+    \vspace{1.0cm}
+    {\large\textbf{Unidad de Aprendizaje:} Autómatas Industriales \quad|\quad \textbf{Grupo:} 3MV9\par}
+    \vspace{0.25cm}
+    {\large\textbf{Profesor:} Alberto Luviano Juarez\par}
+
+    \vspace{2cm}
+    \textbf{\large Integrantes del Equipo (6 personas):}\\[0.35cm]
+    \begin{tabular}{clc}
+        \toprule
+        \textbf{\#} & \textbf{Nombre completo}          & \textbf{Boleta} \\
+        \midrule
+        1           & Álvarez Rojas Dante Shinue        & 2024640123      \\
+        2           & Reyes Lira Alejandro              & 2023640272      \\
+        3           & Melendez Bustamante Luis Fernando & 2020602568      \\
+        4           & Gracida Martínez Gerson           & 2023302411      \\
+        5           & Pineda Hernández Alexis           & 2024640063      \\
+        6           & Gordillo Luna Angel Antonio       & 2023640635      \\
+        \bottomrule
+    \end{tabular}
+
+    \vfill
+    {\large\textcolor{color_ipn}{\today}\par}
+    \vspace{0.3cm}
+    {\small \textcolor{color_ipn}{Ciudad de México, México} \par}
+\end{titlepage}
+
+% Encabezado y pie de página
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{color_ipn}{\textbf{Autómatas Industriales 3MV9}}}
+\fancyhead[R]{\small\textcolor{color_ipn}{Lista 2: Cinemática Directa}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}

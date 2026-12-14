@@ -1,0 +1,120 @@
+% ====================================================================
+% PALETA INSTITUCIONAL IPN / UPIITA Y ESTILOS DE CÓDIGO
+% ====================================================================
+\definecolor{color_ipn}{HTML}{75003e}
+\definecolor{color_upiita}{HTML}{d5c406}
+\colorlet{color_ipn_dark}{color_ipn!75!black}
+\colorlet{color_ipn_mid}{color_ipn!85!white}
+\colorlet{color_ipn_light}{color_ipn!60!white}
+\colorlet{color_ipn_pale}{color_ipn!10!white}
+
+\definecolor{codebg}{HTML}{f5f5f5}
+\definecolor{codeframe}{HTML}{D0D0D7}
+\definecolor{codecomment}{HTML}{1F7A1F}
+\definecolor{codekeyword}{HTML}{0B4F8A}
+\definecolor{codestring}{HTML}{A31515}
+\definecolor{boxbg}{HTML}{F7F7F9}
+
+% Color para títulos, subtítulos y entradas de la tabla de contenido
+\titleformat{\section}{\Large\bfseries\color{color_ipn}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{color_ipn_mid}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{color_ipn_dark}}{\thesubsubsection}{0.7em}{}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{color_ipn}}
+\renewcommand{\cftsecfont}{\color{color_ipn}}
+\renewcommand{\cftsecpagefont}{\color{color_ipn}}
+\renewcommand{\cftsubsecfont}{\color{color_ipn_mid}}
+\renewcommand{\cftsubsecpagefont}{\color{color_ipn_mid}}
+\renewcommand{\cftsubsubsecfont}{\color{color_ipn_dark}}
+\renewcommand{\cftsubsubsecpagefont}{\color{color_ipn_dark}}
+
+% Caja para enunciados de problemas
+\newtcolorbox{enunciado}[1]{
+    colback=boxbg,
+    colframe=color_ipn,
+    fonttitle=\bfseries,
+    title=Problema #1,
+    arc=2pt,
+    boxrule=0.8pt,
+    left=6pt, right=6pt, top=5pt, bottom=5pt
+}
+
+% Colores auxiliares
+\definecolor{azulOscuro}{RGB}{20, 52, 94}
+\definecolor{azulClaro}{RGB}{235, 242, 250}
+\definecolor{grisFondo}{RGB}{247, 247, 247}
+\definecolor{grisBorde}{RGB}{180, 180, 180}
+\definecolor{verdeComentario}{RGB}{34, 139, 34}
+\definecolor{moradoString}{RGB}{160, 32, 240}
+
+% Estilo Python (Neon Print)
+\definecolor{neonbg}{HTML}{FFFFFF}
+\definecolor{neonframe}{HTML}{0E7490}
+\definecolor{neonaccent}{HTML}{7E22CE}
+\definecolor{neonkw}{HTML}{BE185D}
+\definecolor{neonstr}{HTML}{0F766E}
+\definecolor{neoncom}{HTML}{475569}
+\definecolor{neonid}{HTML}{1E1B4B}
+
+\lstdefinestyle{pythonNeonPrint}{
+    language=Python,
+    backgroundcolor=\color{neonbg},
+    basicstyle=\ttfamily\footnotesize\color{neonid},
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{neonframe},
+    frameround=tttt,
+    numbers=left,
+    numberstyle=\tiny\ttfamily\color{neonaccent},
+    numbersep=8pt,
+    showstringspaces=false,
+    tabsize=4,
+    keywordstyle=\color{neonkw}\bfseries,
+    commentstyle=\color{neoncom}\itshape,
+    stringstyle=\color{neonstr},
+    captionpos=b,
+    columns=fullflexible,
+    keepspaces=true,
+    extendedchars=true,
+    literate=
+        {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+        {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+        {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {°}{{\textdegree}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+
+% Estilo MATLAB (Neon City)
+\definecolor{citybg}{HTML}{F7FAFF}
+\definecolor{citycyan}{HTML}{007F99}
+\definecolor{citymagenta}{HTML}{B00070}
+\definecolor{cityviolet}{HTML}{6842B8}
+\definecolor{citymint}{HTML}{087A58}
+\definecolor{cityamber}{HTML}{9C5700}
+\definecolor{citytext}{HTML}{20213A}
+
+\lstdefinestyle{matlabNeonCity}{
+    language=Matlab,
+    backgroundcolor=\color{citybg},
+    basicstyle=\ttfamily\footnotesize\color{citytext},
+    keywordstyle=\color{citymagenta}\bfseries,
+    commentstyle=\color{citymint}\itshape,
+    stringstyle=\color{cityamber},
+    identifierstyle=\color{citytext},
+    numbers=left,
+    numberstyle=\tiny\ttfamily\color{cityviolet},
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    rulecolor=\color{citycyan},
+    breaklines=true,
+    breakatwhitespace=true,
+    tabsize=4,
+    showstringspaces=false,
+    captionpos=b,
+    columns=fullflexible,
+    keepspaces=true,
+    literate=
+        {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+        {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+        {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {°}{{\textdegree}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+
+\lstset{style=matlabNeonCity}

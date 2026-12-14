@@ -1,0 +1,85 @@
+% ====================================================================
+% PAQUETES Y CONFIGURACIÓN GENERAL
+% ====================================================================
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\usepackage[margin=2.2cm, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb, amsfonts, mathtools}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+
+% Cargar colores, títulos y estilos de listings
+\input{config/colors.tex}
+
+% ====================================================================
+% MACROS DE IMPORTACIÓN SEGURA (CÓDIGOS Y FIGURAS)
+% ====================================================================
+\newread\codeimportfile
+\newcommand{\importarcodigosiExiste}[3]{%
+    \IfFileExists{#2}{%
+        \openin\codeimportfile=#2\relax
+        \read\codeimportfile to \codeimportline
+        \ifeof\codeimportfile
+            \closein\codeimportfile
+        \else
+            \closein\codeimportfile
+            \lstinputlisting[style=#1,caption={#3}]{#2}%
+        \fi
+    }{}%
+}
+
+% Uso: \importarcodigos{ej1}{a_rrr}{Robot RRR (Inciso a)}
+% Busca automáticamente codigos/ej1/a_rrr.m y codigos/ej1/a_rrr.py
+\newcommand{\importarcodigos}[3]{%
+    \importarcodigosiExiste{matlabNeonCity}{codigos/#1/#2.m}{Script MATLAB -- #3.}%
+    \importarcodigosiExiste{pythonNeonPrint}{codigos/#1/#2.py}{Script Python -- #3.}%
+}
+
+% Uso: \importarfigura[0.72]{imagenes/ej1/a_dh.png}{Diagrama DH del robot RRR.}
+% El ancho [0.72] es opcional; si no se pone, toma 0.72\textwidth.
+\newcommand{\importarfigura}[3][0.72]{%
+    \IfFileExists{#2}{%
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=#1\textwidth]{#2}
+            \caption{#3}
+        \end{figure}%
+    }{}%
+}
+
+% Variante con etiqueta para referencias cruzadas:
+% Uso: \importarfiguralabel[0.72]{imagenes/ej1/a_dh.png}{Caption.}{fig:ej1_a_dh}
+\newcommand{\importarfiguralabel}[4][0.72]{%
+    \IfFileExists{#2}{%
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=#1\textwidth]{#2}
+            \caption{#3}
+            \label{#4}
+        \end{figure}%
+    }{}%
+}
+
+% ====================================================================
+% ATAJOS MATEMÁTICOS
+% ====================================================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SE}{\mathrm{SE}}
+\newcommand{\atantwo}{\operatorname{atan2}}
+\newcommand{\Rot}{\operatorname{Rot}}
+\newcommand{\Trans}{\operatorname{Trans}}

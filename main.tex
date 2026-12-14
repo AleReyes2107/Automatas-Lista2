@@ -1,0 +1,59 @@
+\documentclass[11pt,letterpaper]{article}
+
+\input{config/preambulo.tex}
+
+\begin{document}
+
+\input{config/portada.tex}
+
+\tableofcontents
+\newpage
+
+% ====================================================================
+% CONVENCIÓN DE NOTACIÓN
+% ====================================================================
+\begin{tcolorbox}[colback=boxbg, colframe=color_ipn, title=\textbf{Notación utilizada en el documento}]
+    Para mantener las expresiones compactas y legibles a lo largo del reporte, se adopta la notación estándar en robótica:
+    \begin{itemize}[noitemsep]
+        \item $c_i = \cos(\theta_i)$, $s_i = \sin(\theta_i)$, $c_{ij} = \cos(\theta_i + \theta_j)$ y $s_{ij} = \sin(\theta_i + \theta_j)$ para ángulos articulares.
+        \item $a_i, \alpha_i, d_i, \theta_i$ corresponden a los parámetros de Denavit-Hartenberg (DH) estándar del eslabón $i$ (longitud, torsión, desplazamiento y ángulo articular).
+        \item $A_i = T_i^{i-1} \in \SE(3)$ representa la matriz de transformación homogénea del marco $\{i\}$ respecto al marco $\{i-1\}$:
+              \[
+                  A_i = \Rot_{z,\theta_i}\Trans_{z,d_i}\Trans_{x,a_i}\Rot_{x,\alpha_i}
+                  = \begin{bmatrix}
+                      c_{\theta_i} & -s_{\theta_i} c_{\alpha_i} & s_{\theta_i} s_{\alpha_i}  & a_i c_{\theta_i} \\
+                      s_{\theta_i} & c_{\theta_i} c_{\alpha_i}  & -c_{\theta_i} s_{\alpha_i} & a_i s_{\theta_i} \\
+                      0            & s_{\alpha_i}               & c_{\alpha_i}               & d_i              \\
+                      0            & 0                          & 0                          & 1
+                  \end{bmatrix}.
+              \]
+        \item $T_n^0 = A_1 A_2 \cdots A_n$ denota la cinemática directa total que vincula el marco del efector final $\{n\}$ con el marco inercial $\{0\}$.
+        \item Los scripts anexados están desarrollados para MATLAB y/o Python utilizando la \emph{Robotics Toolbox} (RTB) de Peter Corke.
+    \end{itemize}
+\end{tcolorbox}
+
+% ====================================================================
+% DESARROLLO DE PROBLEMAS
+% ====================================================================
+\input{desarrollo/ej1/ej1_index.tex}
+
+\clearpage
+\input{desarrollo/ej2/ej2_index.tex}
+
+\clearpage
+\input{desarrollo/ej3/ej3_yaskawa_ar1440.tex}
+
+\clearpage
+\input{desarrollo/ej4/ej4_fanuc_r2000ib.tex}
+
+\clearpage
+\input{desarrollo/ej5/ej5_propuesta_proyecto.tex}
+
+% ====================================================================
+% ANEXOS
+% ====================================================================
+\clearpage
+\appendix
+\input{desarrollo/anexos/anexos_codigos.tex}
+
+\end{document}

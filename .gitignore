@@ -1,0 +1,25 @@
+# Archivos temporales de LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+*.vrb
+
+# PDF generado (cada integrante compila local o se genera en releases)
+main.pdf
+
+# Archivos del sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
+*.pyc
