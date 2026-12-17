@@ -1,0 +1,70 @@
+\subsection{Inciso c, Robot RP}
+
+% Figura y tabla al lado
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/ej1/robotnoco.jpeg}
+        \caption{Robot RP}
+        \label{fig:ej1_c_robot}
+    \end{minipage}\hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}{|c|c|c|c|c|}
+            \hline
+            $i$ & $a_i$ & $\alpha_i$ & $d_i$ & $\theta_i$ \\
+            \hline
+            1 & $h$ & $\frac{\pi}{2}$ & 0 & $q_1 + \frac{\pi}{2}$ \\
+            2 & 0 & 0 & $q_2 + l$ & 0 \\
+            \hline
+        \end{tabular}
+        \caption{Tabla de parámetros de Denavit-Hartenberg}
+        \label{tab:ej1_c_dh}
+    \end{minipage}
+\end{figure}
+
+\vspace{1cm}
+
+\subsubsection*{Procedimiento de multiplicación de matrices}
+
+Las matrices \( A_1 \) y \( A_2 \) son las siguientes:
+\[
+A_1 = 
+\scalebox{0.7}{$
+\begin{bmatrix}
+-\sin(q_1) & 0 & \cos(q_1) & -h \sin(q_1) \\
+\cos(q_1) & 0 & \sin(q_1) & h \cos(q_1) \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}, 
+\quad
+A_2 = 
+\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & q_2 + l \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+$}
+\]
+
+El producto de \( A_1 \) y \( A_2 \) es:
+\[
+\scalebox{0.5}{$
+A_1 A_2 = 
+\begin{bmatrix}
+-\sin(q_1) & 0 & \cos(q_1) & \cos(q_1)(q_2 + l) - h \sin(q_1) \\
+\cos(q_1) & 0 & \sin(q_1) & \sin(q_1)(q_2 + l) + h \cos(q_1) \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+$}
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{imagenes/ej1/rpc.jpg}
+    \caption{Simulación Robot RP}
+    \label{fig:ej1_c_simulacion}
+\end{figure}
