@@ -1,0 +1,144 @@
+\subsection{Inciso f, Manipulador RRR con junta esférica}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/ej1/fr.png}
+    \caption{Manipulador RRR con junta esférica}
+    \label{fig:ej1_f_robot}
+\end{figure}
+
+Con:
+\begin{enumerate}
+    \item Tres articulaciones principales que controlan la posición del efector final (base, brazo y codo).
+    \item Tres articulaciones consecutivas que forman una muñeca esférica, permitiendo el control total de la orientación.
+\end{enumerate}
+
+\textbf{Tabla DH:}
+\[
+\begin{array}{c|cccc}
+\text{Eslabón} & \alpha_{i-1} & a_{i-1} & d_i & \theta_i \\ \hline
+1 & 0 & 0 & d_1 & \theta_1 \\
+2 & -\pi/2 & 0 & 0 & \theta_2 \\
+3 & 0 & L_1 & 0 & \theta_3 \\
+4 & -\pi/2 & L_2 & d_4 & \theta_4 \\
+5 & \pi/2 & 0 & 0 & \theta_5 \\
+6 & -\pi/2 & 0 & d_6 & \theta_6
+\end{array}
+\]
+
+\subsubsection*{Matrices de transformación individuales}
+
+\[
+\scalebox{0.8}{$
+A_i =
+\begin{bmatrix}
+\cos\theta_i & -\sin\theta_i & 0 & a_{i-1} \\
+\sin\theta_i \cos\alpha_{i-1} & \cos\theta_i \cos\alpha_{i-1} & -\sin\alpha_{i-1} & -\sin\alpha_{i-1} d_i \\
+\sin\theta_i \sin\alpha_{i-1} & \cos\theta_i \sin\alpha_{i-1} & \cos\alpha_{i-1} & \cos\alpha_{i-1} d_i \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+$}
+\]
+
+Sustituyendo los valores de la tabla DH:
+\[
+\begin{aligned}
+A_1 &= 
+\begin{bmatrix}
+\cos\theta_1 & -\sin\theta_1 & 0 & 0\\
+\sin\theta_1 & \cos\theta_1 & 0 & 0\\
+0 & 0 & 1 & d_1\\
+0 & 0 & 0 & 1
+\end{bmatrix},
+\\[10pt]
+A_2 &= 
+\begin{bmatrix}
+\cos\theta_2 & -\sin\theta_2 & 0 & 0\\
+0 & 0 & 1 & 0\\
+-\sin\theta_2 & -\cos\theta_2 & 0 & 0\\
+0 & 0 & 0 & 1
+\end{bmatrix},
+\\[10pt]
+A_3 &= 
+\begin{bmatrix}
+\cos\theta_3 & -\sin\theta_3 & 0 & L_1\\
+\sin\theta_3 & \cos\theta_3 & 0 & 0\\
+0 & 0 & 1 & 0\\
+0 & 0 & 0 & 1
+\end{bmatrix},
+\\[10pt]
+A_4 &= 
+\begin{bmatrix}
+\cos\theta_4 & -\sin\theta_4 & 0 & L_2\\
+0 & 0 & 1 & d_4\\
+-\sin\theta_4 & -\cos\theta_4 & 0 & 0\\
+0 & 0 & 0 & 1
+\end{bmatrix},
+\\[10pt]
+A_5 &=
+\begin{bmatrix}
+\cos\theta_5 & -\sin\theta_5 & 0 & 0\\
+0 & 0 & -1 & 0\\
+\sin\theta_5 & \cos\theta_5 & 0 & 0\\
+0 & 0 & 0 & 1
+\end{bmatrix},
+\\[10pt]
+A_6 &= 
+\begin{bmatrix}
+\cos\theta_6 & -\sin\theta_6 & 0 & 0\\
+0 & 0 & 1 & d_6\\
+-\sin\theta_6 & -\cos\theta_6 & 0 & 0\\
+0 & 0 & 0 & 1
+\end{bmatrix}.
+\end{aligned}
+\]
+
+\subsubsection*{Matriz homogénea total}
+
+La transformación total del efector final respecto a la base se obtiene multiplicando todas las matrices:
+\[
+T^0_6 = A_1 A_2 A_3 A_4 A_5 A_6
+\]
+
+La matriz resultante tiene la forma general:
+\[
+T^0_6 =
+\begin{bmatrix}
+r_{11} & r_{12} & r_{13} & p_x \\
+r_{21} & r_{22} & r_{23} & p_y \\
+r_{31} & r_{32} & r_{33} & p_z \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+\]
+
+donde $r$:
+\scalebox{0.5}{%
+\begin{minipage}{\linewidth}
+\begin{align*}
+r_{11} &= \cos(\theta_1 + \theta_2)\cos\theta_5\cos(\theta_3 + \theta_4) - \sin(\theta_1 + \theta_2)\sin\theta_5, \\
+r_{12} &= -\cos(\theta_1 + \theta_2)\sin(\theta_3 + \theta_4) - \cos(\theta_3 + \theta_4)\sin(\theta_1 + \theta_2)\sin\theta_5, \\
+r_{13} &= \cos(\theta_1 + \theta_2)\cos\theta_5\sin(\theta_3 + \theta_4) + \sin(\theta_1 + \theta_2)\cos(\theta_3 + \theta_4), \\[6pt]
+r_{21} &= \sin(\theta_1 + \theta_2)\cos\theta_5\cos(\theta_3 + \theta_4) + \cos(\theta_1 + \theta_2)\sin\theta_5, \\
+r_{22} &= -\sin(\theta_1 + \theta_2)\sin(\theta_3 + \theta_4) + \cos(\theta_1 + \theta_2)\cos(\theta_3 + \theta_4)\sin\theta_5, \\
+r_{23} &= \sin(\theta_1 + \theta_2)\cos\theta_5\sin(\theta_3 + \theta_4) - \cos(\theta_1 + \theta_2)\cos(\theta_3 + \theta_4), \\[6pt]
+r_{31} &= -\cos\theta_5\sin(\theta_3 + \theta_4) - \sin\theta_5\cos(\theta_3 + \theta_4), \\
+r_{32} &= -\cos\theta_5\cos(\theta_3 + \theta_4) + \sin\theta_5\sin(\theta_3 + \theta_4), \\
+r_{33} &= \cos\theta_5\sin(\theta_3 + \theta_4) - \sin\theta_5\cos(\theta_3 + \theta_4).
+\end{align*}
+y $p$:
+\begin{align*}
+p_x &= -a_2\cos\theta_1\sin\theta_3 - a_3\cos\theta_1\sin(\theta_3 + \theta_4) + d_1\cos\theta_1 \\
+&\quad - d_4\sin(\theta_1 + \theta_2)\cos(\theta_3 + \theta_4) + d_6\big( \sin\theta_5\cos\theta_1\cos(\theta_3 + \theta_4)\cos(\theta_1 + \theta_2) - \cos\theta_5\sin(\theta_1 + \theta_2) \big), \\[6pt]
+p_y &= -a_2\sin\theta_1\sin\theta_3 - a_3\sin\theta_1\sin(\theta_3 + \theta_4) + d_1\sin\theta_1 \\
+&\quad + d_4\cos(\theta_1 + \theta_2)\cos(\theta_3 + \theta_4) + d_6\big( \sin\theta_5\sin\theta_1\cos(\theta_3 + \theta_4)\cos(\theta_1 + \theta_2) + \cos\theta_5\cos(\theta_1 + \theta_2) \big), \\[6pt]
+p_z &= -a_2\sin\theta_3 - a_3\sin(\theta_3 + \theta_4) + d_1 - d_6\sin\theta_5\sin(\theta_3 + \theta_4).
+\end{align*}
+\end{minipage}
+}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{imagenes/ej1/ff.jpg}
+    \caption{Simulación Manipulador RRR con junta esférica}
+    \label{fig:ej1_f_simulacion}
+\end{figure}
