@@ -1,24 +1,94 @@
 \subsection{Inciso a, Robot RRR}
 
-Prueba para colocar una matriz, ángulos de euler $MAT_{euler}$, para la cinemática directa de un robot RRR. 
-%matriz de ángolos de euler 
-\begin{equation*}
-    R_{xyz}(\phi, \theta, \psi) = 
-    \begin{bmatrix}
-        c_\theta c_\psi & -c_\theta s_\psi & s_\theta \\
-        c_\phi s_\psi + s_\phi s_\theta c_\psi & c_\phi c_\psi - s_\phi s_\theta s_\psi & -s_\phi c_\theta \\
-        s_\phi s_\psi - c_\phi s_\theta c_\psi & s_\phi c_\psi + c_\phi s_\theta s_\psi & c_\phi c_\theta
-    \end{bmatrix}
-\end{equation*}
-
-Colocar una imagen 
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.25\textwidth]{imagenes/portada/logo_ipn.png}
+    \includegraphics[width=0.5\linewidth]{imagenes/ej1/a.png}
     \caption{Robot RRR}
-    \label{fig:robot_rrr}
+    \label{fig:ej1_a_robot}
 \end{figure}
 
+\textbf{Tabla de D-H:}
+\[
+\begin{array}{c|c|c|c|c}
+ & a_i & \alpha_i & d_i & \theta_i \\ \hline
+1 & l_1 & 0 & 0 & q_1 \\
+2 & l_2 & 0 & 0 & q_2 \\
+3 & l_3 & 0 & 0 & q_3
+\end{array}
+\]
 
-\importarfiguralabel[0.25]{imagenes/portada/logo_upiita.png}{Robot RRR}{fig:robot_rrr}
+\[
+\begin{aligned}
+a_i &: \text{Distancia entre } Z_{i-1} \text{ y } Z_i \text{ a lo largo de } X_i,\\[3pt]
+\alpha_i &: \text{Ángulo entre } Z_{i-1} \text{ y } Z_i \text{ alrededor de } X_i,\\[3pt]
+\theta_i &: \text{Ángulo entre } X_{i-1} \text{ y } X_i \text{ alrededor de } Z_{i-1},\\[3pt]
+d_i &: \text{Distancia desde } O_{i-1} \text{ al eje } X_i \text{ medida sobre } Z_{i-1}.
+\end{aligned}
+\]
+
+\[
+A_1=
+\scalebox{0.5}{$
+\begin{bmatrix}
+C_1 & -S_1 & 0 & l_1 C_1\\
+S_1 &  C_1 & 0 & l_1 S_1\\
+0   &  0   & 1 & 0\\
+0   &  0   & 0 & 1
+\end{bmatrix},\quad
+A_2=
+\begin{bmatrix}
+C_2 & -S_2 & 0 & l_2 C_2\\
+S_2 &  C_2 & 0 & l_2 S_2\\
+0   &  0   & 1 & 0\\
+0   &  0   & 0 & 1
+\end{bmatrix},\quad
+A_3=
+\begin{bmatrix}
+C_3 & -S_3 & 0 & l_3 C_3\\
+S_3 &  C_3 & 0 & l_3 S_3\\
+0   &  0   & 1 & 0\\
+0   &  0   & 0 & 1
+\end{bmatrix}
+$}
+\]
+
+\[
+\scalebox{0.6}{$
+A_1A_2=
+\begin{bmatrix}
+C_{12} & -S_{12} & 0 & l_1 C_1 + l_2 C_{12}\\
+S_{12} &  C_{12} & 0 & l_1 S_1 + l_2 S_{12}\\
+0      &  0      & 1 & 0\\
+0      &  0      & 0 & 1
+\end{bmatrix}
+$}
+\]
+
+\[
+\scalebox{0.6}{$
+T^0_3 = A_1A_2A_3 =
+\begin{bmatrix}
+C_{123} & -S_{123} & 0 & l_1 C_1 + l_2 C_{12} + l_3 C_{123}\\
+S_{123} &  C_{123} & 0 & l_1 S_1 + l_2 S_{12} + l_3 S_{123}\\
+0       &  0       & 1 & 0\\
+0       &  0       & 0 & 1
+\end{bmatrix}
+$}
+\]
+
+\textbf{Cinemática directa:}
+\[
+\begin{aligned}
+x &= l_1\cos(q_1) + l_2\cos(q_1+q_2) + l_3\cos(q_1+q_2+q_3),\\[3pt]
+y &= l_1\sin(q_1) + l_2\sin(q_1+q_2) + l_3\sin(q_1+q_2+q_3),\\[3pt]
+z &= 0.
+\end{aligned}
+\]
+
+\textbf{Simulación:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{imagenes/ej1/rrr.jpg}
+    \caption{Simulación Robot RRR}
+    \label{fig:ej1_a_simulacion}
+\end{figure}
